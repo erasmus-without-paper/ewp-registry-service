@@ -61,6 +61,6 @@ class IMobilityTorsGetValidationSuite
     );
   }
 
-  private VerifierFactory omobilityIdVerifierFactory =
+  protected VerifierFactory omobilityIdVerifierFactory =
       new VerifierFactory(Arrays.asList("tor", "omobility-id"));
 }

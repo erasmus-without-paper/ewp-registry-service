@@ -25,7 +25,7 @@ class IMobilityTorsGetSetupValidationSuite
   }
 
   private static final String RECEIVING_HEI_ID_PARAMETER = "receiving_hei_id";
-  private static final String OMOBILITY_ID_PARAMETER = "omobility_id";
+  protected static final String OMOBILITY_ID_PARAMETER = "omobility_id";
 
   public static List<ValidationParameter> getParameters() {
     return Arrays.asList(
@@ -35,7 +35,7 @@ class IMobilityTorsGetSetupValidationSuite
     );
   }
 
-  private int getMaxOmobilityIds() {
+  protected int getMaxOmobilityIds() {
     return getMaxIds("omobility-ids");
   }
 
@@ -68,7 +68,7 @@ class IMobilityTorsGetSetupValidationSuite
   }
 
   @SuppressFBWarnings("BC_UNCONFIRMED_CAST")
-  private String getOmobilityId(
+  protected String getOmobilityId(
       HttpSecurityDescription securityDescription) throws SuiteBroken {
 
     String indexUrl = getApiUrlForHei(

@@ -22,11 +22,17 @@ public class IMobilityTorsGetValidator extends ApiValidator<IMobilityTorsSuiteSt
         ApiEndpoint.GET);
   }
 
-  @ValidatorTestStep
+  @ValidatorTestStep(maxMajorVersion = "2")
   public ValidationSuiteInfo<IMobilityTorsSuiteState> apiTests = new ValidationSuiteInfo<>(
       IMobilityTorsGetSetupValidationSuite::new,
       IMobilityTorsGetSetupValidationSuite.getParameters(),
       IMobilityTorsGetValidationSuite::new);
+
+  @ValidatorTestStep(minMajorVersion = "3")
+  public ValidationSuiteInfo<IMobilityTorsSuiteState> apiTestsV3 = new ValidationSuiteInfo<>(
+      IMobilityTorsGetSetupValidationSuiteV3::new,
+      IMobilityTorsGetSetupValidationSuiteV3.getParameters(),
+      IMobilityTorsGetValidationSuiteV3::new);
 
   @Override
   protected List<ValidationSuiteInfoWithVersions<IMobilityTorsSuiteState>>
